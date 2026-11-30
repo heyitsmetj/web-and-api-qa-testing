@@ -1,10 +1,14 @@
-# Sample Bug Reports (SauceDemo)
+# Bug Reports — SauceDemo (`problem_user`)
 
-These 3 bug reports are real, reproducible defects observed on [https://www.saucedemo.com](https://www.saucedemo.com) using SauceDemo's built-in defective test account (`problem_user` / `secret_sauce`).
+- **Application Under Test:** [https://www.saucedemo.com](https://www.saucedemo.com)
+- **Test Environment:** Chromium (Desktop) on Windows
+- **Test Account:** `problem_user` / `secret_sauce`
 
-> **Quick Note on Severity vs. Priority:**
-> - **Severity** = How badly the bug breaks the app (technical impact).
-> - **Priority** = How urgently the team should fix it (business impact).
+These 3 reproducible defects were logged while testing SauceDemo's `problem_user` account across the inventory and checkout flows.
+
+> **Triage Reference:**
+> - **Severity** = Technical impact on functionality.
+> - **Priority** = Urgency for the team to fix based on user/business impact.
 
 ---
 

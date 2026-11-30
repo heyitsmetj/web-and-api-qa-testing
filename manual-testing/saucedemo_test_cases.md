@@ -1,8 +1,10 @@
 # SauceDemo Manual Test Cases
 
-**Application Under Test:** [https://www.saucedemo.com](https://www.saucedemo.com)  
-**Test Scope:** Login, Shopping Cart, Product Sorting, and Checkout Form Validation  
-**Execution Summary:** 15 / 15 Passed (all flows verified live in the browser)
+- **Application Under Test:** [https://www.saucedemo.com](https://www.saucedemo.com)
+- **Test Environment:** Chromium (Desktop) on Windows
+- **Accounts Tested:** `standard_user`, `locked_out_user`
+- **Test Scope:** Login, Shopping Cart, Product Sorting, and Checkout Form Validation
+- **Execution Summary:** 15 / 15 Passed
 
 > A spreadsheet-ready version of this exact table is available in [saucedemo_test_cases.csv](./saucedemo_test_cases.csv).
 

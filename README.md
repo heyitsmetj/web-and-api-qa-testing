@@ -1,48 +1,49 @@
-# Manual Web Testing & REST API Testing Portfolio
+# Web & REST API QA Testing
 
-A clean, beginner-friendly Quality Engineering portfolio project showing hands-on **manual web testing** and **REST API testing** skills using real demo applications.
+End-to-end **manual web testing** for an e-commerce storefront ([SauceDemo](https://www.saucedemo.com)) paired with **automated REST API validation** ([JSONPlaceholder](https://jsonplaceholder.typicode.com/posts)) using Postman and Python.
 
 ---
 
-## Project Structure
+## Repository Structure
 
 ```text
 .
-├── README.md
 ├── manual-testing/
-│   ├── saucedemo_test_cases.csv          # 15 test cases (opens cleanly in Excel)
-│   ├── saucedemo_test_cases.md           # Readable Markdown copy of the 15 test cases
-│   └── sample_bug_reports.md             # 3 verified bug report examples from SauceDemo
-└── api-testing/
-    ├── jsonplaceholder_postman_collection.json  # Importable Postman collection (5 requests)
-    └── test_api.py                              # Zero-dependency Python script running the 5 API checks
+│   ├── saucedemo_test_cases.csv                  # 15 structured test cases (Excel-ready)
+│   ├── saucedemo_test_cases.md                   # Markdown copy of the 15 test cases
+│   └── sample_bug_reports.md                     # 3 reproducible defects logged on problem_user
+├── api-testing/
+│   ├── jsonplaceholder_postman_collection.json   # Importable Postman v2.1 collection (5 requests)
+│   └── test_api.py                               # Standard-library Python CLI test runner
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## What Was Tested
+## Test Coverage
 
 ### 1. Manual Web Testing — [SauceDemo](https://www.saucedemo.com)
-- **15 functional & negative test cases** verified live in the browser:
-  - **Login:** valid login (`standard_user`), wrong password, locked-out user (`locked_out_user`), and empty fields.
-  - **Shopping Cart:** adding one item, adding multiple items and checking the badge count, and removing an item.
-  - **Product Sorting:** sorting by Name (Z to A), Price (low to high), and Price (high to low).
-  - **Checkout:** missing First Name, missing Last Name, missing Postal Code, and completing a full order.
-- **3 realistic bug reports** documented in [`manual-testing/sample_bug_reports.md`](./manual-testing/sample_bug_reports.md), reproduced on SauceDemo's built-in `problem_user` test account.
+- **15 functional and negative test cases** (`15/15 Pass` on `standard_user` and `locked_out_user`):
+  - **Authentication:** valid login, wrong password, locked-out user, empty username/password validation.
+  - **Shopping Cart:** single and multi-item addition, cart badge counter updates, item removal.
+  - **Product Sorting:** Name (Z to A), Price (low to high), Price (high to low).
+  - **Checkout:** required field validation (First Name, Last Name, Postal Code) and complete order confirmation (`$29.99` subtotal + `$2.40` tax = `$32.39`).
+- **3 reproducible bug reports** in [`manual-testing/sample_bug_reports.md`](./manual-testing/sample_bug_reports.md), documented with Severity, Priority, Steps to Reproduce, Expected Result, and Actual Result after testing SauceDemo's `problem_user` account.
 
 ### 2. REST API Testing — [JSONPlaceholder (`/posts`)](https://jsonplaceholder.typicode.com/posts)
-- **5 API checks** implemented in both **Postman** and **Python**:
-  1. `GET /posts` — checks status `200` and that the list of posts is not empty.
-  2. `GET /posts/1` — checks status `200` and that `userId`, `id`, `title`, and `body` fields exist.
-  3. `GET /posts/99999` — negative test checking status `404` for a post that does not exist.
-  4. `POST /posts` — creates a new post, checks status `201`, and verifies the sent `title` is returned.
-  5. `DELETE /posts/1` — deletes a post and checks status `200`.
+- **5 automated endpoint checks** implemented in both **Postman** and **Python**:
+  1. `GET /posts` — verifies HTTP `200`, JSON `Content-Type`, and a non-empty list.
+  2. `GET /posts/1` — verifies HTTP `200`, JSON `Content-Type`, and required fields (`userId`, `id`, `title`, `body`).
+  3. `GET /posts/99999` — negative test confirming HTTP `404` for a non-existent resource.
+  4. `POST /posts` — sends a JSON payload, verifies HTTP `201`, and confirms the submitted `title` is returned.
+  5. `DELETE /posts/1` — verifies HTTP `200`.
 
 ---
 
-## Quick Preview: Manual Test Cases
+## Manual Test Cases Overview
 
-See the full details (preconditions, steps, test data, and exact observed results) in [`manual-testing/saucedemo_test_cases.md`](./manual-testing/saucedemo_test_cases.md) or open [`manual-testing/saucedemo_test_cases.csv`](./manual-testing/saucedemo_test_cases.csv) in Excel.
+Full preconditions, step-by-step actions, test data, and observed results are in [`manual-testing/saucedemo_test_cases.md`](./manual-testing/saucedemo_test_cases.md) and [`manual-testing/saucedemo_test_cases.csv`](./manual-testing/saucedemo_test_cases.csv).
 
 | Test ID | Feature | Scenario | Status |
 | :--- | :--- | :--- | :--- |
@@ -64,39 +65,33 @@ See the full details (preconditions, steps, test data, and exact observed result
 
 ---
 
-## How to Import & Run the Postman Collection
+## Running the Postman Collection
 
-1. Open **Postman** (desktop app or web).
-2. Click the **Import** button near the top-left of your workspace.
-3. Drag and drop `api-testing/jsonplaceholder_postman_collection.json` (or browse to select it).
-4. Open the imported **JSONPlaceholder Posts API Tests** collection in the left sidebar.
-5. Click any request and press **Send**, then check the **Test Results** tab to see the automated checks pass.
-   - To run all 5 requests at once, click the `...` menu next to the collection name and select **Run collection** -> **Run JSONPlaceholder Posts API Tests**.
+1. Open **Postman** and click **Import**.
+2. Select `api-testing/jsonplaceholder_postman_collection.json`.
+3. Open **JSONPlaceholder Posts API Tests** in the sidebar.
+4. Click **Send** on any request and inspect the **Test Results** tab, or select **Run collection** from the collection menu to execute all 5 requests together.
 
 ---
 
-## How to Run `test_api.py`
+## Running the Python API Test Suite
 
-`api-testing/test_api.py` uses only Python's built-in libraries (`urllib` and `json`), so **no extra packages (`pip install`) are required**.
-
-From the project root folder, run:
+`api-testing/test_api.py` uses only Python's built-in modules (`urllib`, `json`, `time`), so no `pip install` is required.
 
 ```bash
 python api-testing/test_api.py
 ```
 
-*(If `python` is not in your Windows `PATH`, run `py api-testing/test_api.py` or use the full path to your `python.exe`.)*
-
-### Example Output
+### Sample Output
 
 ```text
-Running JSONPlaceholder REST API Tests...
--------------------------------------------------------
-[PASS] 1. GET /posts (all posts) -> status=200, posts_returned=100
-[PASS] 2. GET /posts/1 (single post fields) -> status=200, fields_present=True
-[PASS] 3. GET /posts/99999 (negative 404 check) -> status=404 (expected 404)
-[PASS] 4. POST /posts (create new post) -> status=201, returned_title='QA Portfolio Test Post'
-[PASS] 5. DELETE /posts/1 (delete post) -> status=200
--------------------------------------------------------
-Summary: 5/5 tests passed.
+Running JSONPlaceholder REST API checks...
+--------------------------------------------------------------------
+[PASS] 1. GET /posts (list all posts)             status=200, count=100, json=True (184 ms)
+[PASS] 2. GET /posts/1 (single post schema)       status=200, schema_valid=True, id=1 (92 ms)
+[PASS] 3. GET /posts/99999 (negative 404 check)   status=404 (expected 404) (88 ms)
+[PASS] 4. POST /posts (create post)               status=201, returned_title='Verify order status update endpoint' (165 ms)
+[PASS] 5. DELETE /posts/1 (delete post)           status=200 (110 ms)
+--------------------------------------------------------------------
+Summary: 5/5 checks passed.
 ```
